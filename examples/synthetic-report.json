@@ -1,0 +1,20 @@
+{
+  "as_of": "Synthetic fixture",
+  "config": {
+    "status": "EXAMPLE",
+    "phase": "synthetic"
+  },
+  "primary_mean_improvement": 0.002,
+  "daily": [
+    {
+      "session": "2026-11-06",
+      "planned": 30,
+      "published": 20,
+      "abstained": 3,
+      "missing": 7,
+      "pending_actual": 2,
+      "scored": 18,
+      "mean_improvement": 0.002
+    }
+  ]
+}
