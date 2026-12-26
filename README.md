@@ -109,3 +109,28 @@ are no trading or brokerage connections.
 Report coverage and limitations alongside any future accuracy metrics. Preserve missingness,
 do not backfill predictions, and label provider/model changes as separate phases. Sixty
 sessions can support a pilot assessment, but not broad market or stock-selection claims.
+
+## Portable HTML report
+
+Render an existing `report.json` snapshot produced by the collection workflow:
+
+```sh
+python3 outputs/study/scripts/render_report.py outputs/study/reports/report.json /tmp/study-report.html
+```
+
+Open the resulting HTML in any browser. Python standard library only; no desktop runtime,
+network, or database access is required. The input is never changed, and the output must be
+an unused `.html` filename. This viewer consumes existing aggregate scoring results; it does
+not collect, reconcile, score, or refresh the study. Generate the source snapshot using the
+existing workflow separately. Coverage includes all planned sessions, including future ones.
+The compact view omits uncertainty intervals and detailed private source-error messages.
+
+For a clearly labeled, entirely synthetic preview:
+
+```sh
+python3 outputs/study/scripts/render_report.py examples/synthetic-report.json /tmp/example-report.html --synthetic
+```
+
+The committed `examples/synthetic-report.html` is illustrative, not evaluation evidence.
+Only allowlisted aggregate fields are rendered; raw forecasts, news, run logs, and configuration
+secrets are excluded. Review phase labels before sharing a report.
